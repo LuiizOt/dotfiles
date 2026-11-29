@@ -2,3 +2,4 @@
 bibata-cursor-theme
 brave-bin
 vicinae-bin
+visual-studio-code-bin

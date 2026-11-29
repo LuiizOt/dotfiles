@@ -25,6 +25,7 @@ link "$DIR/starship/starship.toml"        "$HOME/.config/starship.toml"
 link "$DIR/config/ghostty/config"         "$HOME/.config/ghostty/config"
 link "$DIR/config/vicinae/settings.json"  "$HOME/.config/vicinae/settings.json"
 link "$DIR/config/mimeapps.list"          "$HOME/.config/mimeapps.list"
+link "$DIR/config/vscode/settings.json"   "$HOME/.config/Code/User/settings.json"
 
 # Appearance
 link "$DIR/themes/luiizot"                "$HOME/.local/share/themes/luiizot"

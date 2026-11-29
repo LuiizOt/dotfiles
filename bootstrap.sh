@@ -48,6 +48,11 @@ while read -r uuid; do
   echo "$uuid: installed"
 done < "$DIR/gnome/extensions.txt"
 
+step "VS Code extensions"
+while read -r ext; do
+  [[ -n "$ext" ]] && code --install-extension "$ext" --force
+done < "$DIR/config/vscode/extensions.txt"
+
 step "Dotfiles and GNOME settings"
 "$DIR/install.sh"
 

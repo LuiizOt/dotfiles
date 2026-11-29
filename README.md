@@ -31,12 +31,20 @@ GTK theme and icons, and the GNOME extensions. It then runs `install.sh`.
 | `config/ghostty/config` | Ghostty terminal |
 | `config/vicinae/settings.json` | Vicinae launcher (Super+Space) |
 | `config/mimeapps.list` | Default apps (Brave as browser) |
+| `config/vscode/` | VS Code `settings.json` and extension list |
 | `themes/luiizot/` | Custom GNOME Shell theme (top bar) |
 | `gnome/dconf-gnome.ini` | GNOME settings: keybindings, theme, dock, extension settings |
 | `gnome/extensions.txt` | GNOME Shell extensions to install |
 | `gnome/background.jpg` | Wallpaper |
 
 ## Day to day
+
+After installing a VS Code extension, update the list:
+
+```bash
+code --list-extensions > ~/dotfiles/config/vscode/extensions.txt
+```
+
 
 `install.sh` symlinks everything into place, so edits to `~/.bashrc` and the other
 configs land straight in this repo. Commit and push as usual.
