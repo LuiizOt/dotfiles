@@ -1,0 +1,22 @@
+#panel {
+  background-color: rgba(29, 34, 48, 0.85);  /* #1d2230 */
+  color: #a3aed2;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+#panel .panel-button {
+  color: #a3aed2;
+  border-radius: 8px;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:focus {
+  background-color: #394260;
+}
+
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  background-color: #394260;
+  color: #769ff0;
+}

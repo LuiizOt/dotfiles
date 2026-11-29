@@ -1,0 +1,9 @@
+# Official-repo packages installed on top of archinstall's list
+discord
+extension-manager
+github-cli
+htop
+sassc
+spotify-launcher
+starship
+steam

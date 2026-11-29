@@ -14,10 +14,7 @@
         "removable": false,
         "uki": true
     },
-    "custom_commands": [
-        "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
-        "flatpak install -y --noninteractive flathub com.brave.Browser"
-    ],
+    "custom_commands": [],
     "disk_config": {
         "btrfs_options": {
             "snapshot_config": null
@@ -119,7 +116,6 @@
         "btop",
         "curl",
         "fastfetch",
-        "flatpak",
         "git",
         "gnome-tweaks",
         "ghostty",

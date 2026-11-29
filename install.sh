@@ -1,18 +1,8 @@
 #!/usr/bin/env bash
-# Restore dotfiles: symlinks bash files into $HOME (backing up existing ones)
-# and loads GNOME settings.
+# Link dotfiles into $HOME (backing up existing files) and load GNOME settings.
+# Safe to re-run. For a fresh system, run bootstrap.sh instead (it calls this).
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-for f in "$DIR"/bash/.bash*; do
-  target="$HOME/$(basename "$f")"
-  if [[ -e "$target" && ! -L "$target" ]]; then
-    mv "$target" "$target.bak"
-    echo "Backed up $target -> $target.bak"
-  fi
-  ln -sfn "$f" "$target"
-  echo "Linked $target"
-done
 
 link() {  # link <source> <target>
   local src="$1" target="$2"
@@ -25,14 +15,23 @@ link() {  # link <source> <target>
   echo "Linked $target"
 }
 
-link "$DIR/starship/starship.toml" "$HOME/.config/starship.toml"
-link "$DIR/gnome/background.jpg" "$HOME/.config/background"
+# Bash
+for f in "$DIR"/bash/.bash*; do
+  link "$f" "$HOME/$(basename "$f")"
+done
 
+# App configs
+link "$DIR/starship/starship.toml"        "$HOME/.config/starship.toml"
+link "$DIR/config/ghostty/config"         "$HOME/.config/ghostty/config"
+link "$DIR/config/vicinae/settings.json"  "$HOME/.config/vicinae/settings.json"
+link "$DIR/config/mimeapps.list"          "$HOME/.config/mimeapps.list"
+
+# Appearance
+link "$DIR/themes/luiizot"                "$HOME/.local/share/themes/luiizot"
+link "$DIR/gnome/background.jpg"          "$HOME/.config/background"
+
+# GNOME settings (keybindings, theme, extensions and their settings)
 if command -v dconf >/dev/null; then
   dconf load /org/gnome/ < "$DIR/gnome/dconf-gnome.ini"
   echo "Loaded GNOME settings"
 fi
-
-echo
-echo "GNOME extensions used (install from extensions.gnome.org if missing):"
-cat "$DIR/gnome/extensions.txt"

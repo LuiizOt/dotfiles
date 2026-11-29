@@ -1,0 +1,4 @@
+# AUR packages (installed with yay)
+bibata-cursor-theme
+brave-bin
+vicinae-bin
