@@ -14,6 +14,20 @@ for f in "$DIR"/bash/.bash*; do
   echo "Linked $target"
 done
 
+link() {  # link <source> <target>
+  local src="$1" target="$2"
+  mkdir -p "$(dirname "$target")"
+  if [[ -e "$target" && ! -L "$target" ]]; then
+    mv "$target" "$target.bak"
+    echo "Backed up $target -> $target.bak"
+  fi
+  ln -sfn "$src" "$target"
+  echo "Linked $target"
+}
+
+link "$DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+link "$DIR/gnome/background.jpg" "$HOME/.config/background"
+
 if command -v dconf >/dev/null; then
   dconf load /org/gnome/ < "$DIR/gnome/dconf-gnome.ini"
   echo "Loaded GNOME settings"
