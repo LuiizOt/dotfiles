@@ -3,6 +3,7 @@ discord
 extension-manager
 github-cli
 htop
+piper
 sassc
 spotify-launcher
 starship

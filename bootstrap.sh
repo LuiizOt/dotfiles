@@ -52,6 +52,7 @@ step "Dotfiles and GNOME settings"
 "$DIR/install.sh"
 
 step "Services"
+sudo systemctl enable --now ratbagd.service   # backend for Piper (mouse config)
 systemctl --user enable vicinae.service
 
 step "Done"
